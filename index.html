@@ -17,9 +17,9 @@ main{max-width:760px;margin:0 auto;padding:16px}h2{font-size:1.125rem;margin:32p
 </main>
 <script>
 var q=new URLSearchParams(location.search);var B=q.get('base')||'';
-var SITES=[['percentease','https://percentease.com','en/'],['percentease discount','https://percentease.com','en/discount/'],['bmicalcnow','https://www.bmicalcnow.com','en/']];if(q.get('only'))SITES=SITES.filter(function(s){return s[0].indexOf(q.get('only'))===0});
+var SITES=[['percentease','https://percentease.com','en/'],['percentease discount','https://percentease.com','en/discount/'],['bmicalcnow','https://www.bmicalcnow.com','en/'],['calcmycompound','https://www.calcmycompound.com','en/'],['The Bioregulator Atlas','https://www.thebioregulatoratlas.com','reconstitution-calculator','The Bioregulator Atlas']];if(q.get('only'))SITES=SITES.filter(function(s){return s[0].indexOf(q.get('only'))===0});
 var box=document.getElementById('embeds');var T0=q.get('theme');if(T0==='light'||T0==='dark')document.documentElement.dataset.theme=T0;
-SITES.forEach(function(s){var o=B||s[1];var brand=s[0].split(' ')[0];var h=document.createElement('section');
+SITES.forEach(function(s){var o=B||s[1];var brand=s[3]||s[0].split(' ')[0];var h=document.createElement('section');
 h.innerHTML='<h2>'+s[0]+'</h2><iframe src="'+o+'/embed/'+s[2]+(T0==='light'||T0==='dark'?'?theme='+T0:'')+'" title="'+brand+' calculator" loading="lazy" allow="clipboard-write" style="display:block;width:100%;max-width:720px;height:640px;border:0;" data-kymata-embed></iframe>'+
 '<p style="margin:8px 0 0;font-size:14px;"><a href="'+s[1]+'/">Calculator by '+brand+'</a></p>';box.appendChild(h);
 if(!document.querySelector('script[data-ej="'+o+'"]')){var sc=document.createElement('script');sc.src=o+'/embed.js';sc.async=true;sc.dataset.ej=o;document.body.appendChild(sc);}});
