@@ -20,7 +20,7 @@ var q=new URLSearchParams(location.search);var B=q.get('base')||'';
 var SITES=[['percentease','https://percentease.com','en/'],['percentease discount','https://percentease.com','en/discount/'],['bmicalcnow','https://www.bmicalcnow.com','en/']];if(q.get('only'))SITES=SITES.filter(function(s){return s[0].indexOf(q.get('only'))===0});
 var box=document.getElementById('embeds');
 SITES.forEach(function(s){var o=B||s[1];var brand=s[0].split(' ')[0];var h=document.createElement('section');
-h.innerHTML='<h2>'+s[0]+'</h2><iframe src="'+o+'/embed/'+s[2]+'" title="'+brand+' calculator" loading="lazy" style="display:block;width:100%;max-width:720px;height:640px;border:0;" data-kymata-embed></iframe>'+
+h.innerHTML='<h2>'+s[0]+'</h2><iframe src="'+o+'/embed/'+s[2]+'" title="'+brand+' calculator" loading="lazy" allow="clipboard-write" style="display:block;width:100%;max-width:720px;height:640px;border:0;" data-kymata-embed></iframe>'+
 '<p style="margin:8px 0 0;font-size:14px;"><a href="'+s[1]+'/">Calculator by '+brand+'</a></p>';box.appendChild(h);
 if(!document.querySelector('script[data-ej="'+o+'"]')){var sc=document.createElement('script');sc.src=o+'/embed.js';sc.async=true;sc.dataset.ej=o;document.body.appendChild(sc);}});
 document.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){var t=b.dataset.t;if(t)document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme;
