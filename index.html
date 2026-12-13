@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kymata Labs embed test page</title>
+<style>
+:root{color-scheme:light dark;--bg:#fafaf7;--ink:#161616;--line:#ddd}
+@media (prefers-color-scheme:dark){:root{--bg:#121212;--ink:#eee;--line:#333}}
+:root[data-theme=light]{--bg:#fafaf7;--ink:#161616;--line:#ddd}:root[data-theme=dark]{--bg:#121212;--ink:#eee;--line:#333}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px}h2{font-size:1.125rem;margin:32px 0 12px}a{color:inherit}
+.bar{display:flex;gap:8px;flex-wrap:wrap}.bar button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:transparent;color:inherit;font:inherit}
+</style></head><body><main>
+<h1>Third-party embed test</h1>
+<p>This page lives on a different origin from every calculator. Each block below is the exact snippet from the site's "Embed this calculator" section.</p>
+<div class="bar"><button type="button" data-t="light">Light</button><button type="button" data-t="dark">Dark</button><button type="button" data-t="">OS</button></div>
+<div id="embeds"></div>
+</main>
+<script>
+var q=new URLSearchParams(location.search);var B=q.get('base')||'';
+var SITES=[['percentease','https://percentease.com','en/'],['percentease discount','https://percentease.com','en/discount/'],['bmicalcnow','https://www.bmicalcnow.com','en/']];if(q.get('only'))SITES=SITES.filter(function(s){return s[0].indexOf(q.get('only'))===0});
+var box=document.getElementById('embeds');
+SITES.forEach(function(s){var o=B||s[1];var brand=s[0].split(' ')[0];var h=document.createElement('section');
+h.innerHTML='<h2>'+s[0]+'</h2><iframe src="'+o+'/embed/'+s[2]+'" title="'+brand+' calculator" loading="lazy" style="display:block;width:100%;max-width:720px;height:640px;border:0;" data-kymata-embed></iframe>'+
+'<p style="margin:8px 0 0;font-size:14px;"><a href="'+s[1]+'/">Calculator by '+brand+'</a></p>';box.appendChild(h);
+if(!document.querySelector('script[data-ej="'+o+'"]')){var sc=document.createElement('script');sc.src=o+'/embed.js';sc.async=true;sc.dataset.ej=o;document.body.appendChild(sc);}});
+document.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){var t=b.dataset.t;if(t)document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme;
+document.querySelectorAll('iframe[data-kymata-embed]').forEach(function(f){var u=new URL(f.src);if(t)u.searchParams.set('theme',t);else u.searchParams.delete('theme');f.src=u.toString();});};});
+</script></body></html>
